@@ -1,0 +1,6 @@
+{
+  "name": "SofaFlash - Live Sports Scoreboard",
+  "description": "Fast, simple live sports score checker across Football, Basketball, Tennis, Cricket, NFL, Baseball, Ice Hockey, and Motorsport with white and black background modes and personal account favorites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

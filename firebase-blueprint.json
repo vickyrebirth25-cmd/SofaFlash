@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores SofaFlash user preferences, display name, favorite sports, and theme mode.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User chosen display name shown in the account menu.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred background theme (white or black).",
+          "enum": ["white", "black"]
+        },
+        "favoriteSports": {
+          "type": "array",
+          "description": "Up to 10 favorite sport identifiers selected by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "theme", "favoriteSports", "createdAt", "updatedAt"]
+    },
+    "FavoriteMatch": {
+      "title": "FavoriteMatch",
+      "description": "A match pinned or starred by a signed-in user for quick live tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "description": "Unique identifier of the pinned match.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sport": {
+          "type": "string",
+          "description": "Sport key for the pinned match.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable fixture label (e.g. Arsenal vs Chelsea).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the match was pinned."
+        }
+      },
+      "required": ["userId", "matchId", "sport", "label", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and display preferences."
+    },
+    "/users/{userId}/favorites/{matchId}": {
+      "schema": { "$ref": "#/entities/FavoriteMatch" },
+      "description": "Owner-only pinned matches subcollection."
+    }
+  }
+}
